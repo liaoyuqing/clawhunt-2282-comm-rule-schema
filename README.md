@@ -150,8 +150,8 @@ GET  /healthz
 | AC | 判据 | 用例 |
 | --- | --- | --- |
 | 1 | `tiers` 首档 `from_cents != 0` 或档位非严格递增时校验失败，并返回字段路径 | `tests/test_tiers.py`（19 条）；路径为 `/calc/tiers/0/from_cents`、`/calc/tiers/<i>/from_cents` |
-| 2 | `split` 两项之和 ≠ 10000 时校验失败 | `tests/test_split.py`（17 条）；路径 `/calc/split` |
-| 3 | 10 合法 + 10 非法样例结果与预期一致 | `tests/test_samples.py`（参数化 20 组 + 4 条清单自检） |
+| 2 | `split` 两项之和 ≠ 10000 时校验失败 | `tests/test_split.py`（18 条）；路径 `/calc/split` |
+| 3 | 10 合法 + 10 非法样例结果与预期一致 | `tests/test_samples.py`（参数化 20 组 + 5 条清单自检） |
 
 每条判据的期望值、实测值和证据文件在 `docs/checks/ac-states.log`（TSV，字段：AC / check / expected / actual / evidence）。
 
