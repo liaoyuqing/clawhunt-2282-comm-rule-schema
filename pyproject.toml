@@ -24,7 +24,7 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q --strict-markers"
+addopts = "--strict-markers"
 markers = [
     "pg: integration test that needs a live PostgreSQL 16 instance via COMM_RULES_PG_URL",
 ]
