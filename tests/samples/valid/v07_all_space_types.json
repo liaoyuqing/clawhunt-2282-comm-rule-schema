@@ -1,0 +1,60 @@
+{
+  "item_code": "R07",
+  "priority": 7,
+  "name": "全空间类型",
+  "conditions": {
+    "deal_types": [
+      "new",
+      "renewal",
+      "upgrade"
+    ],
+    "membership_levels": [],
+    "space_types": [
+      "none",
+      "flex_desk",
+      "fixed_desk",
+      "private_office"
+    ],
+    "lease_months_min": 6,
+    "lease_months_max": 36,
+    "lead_sources": [
+      "self",
+      "public_pool",
+      "referral",
+      "channel",
+      "event",
+      "academy"
+    ]
+  },
+  "calc": {
+    "tiers": [
+      {
+        "from_cents": 0,
+        "rate_bp": 300
+      },
+      {
+        "from_cents": 5000000,
+        "rate_bp": 500
+      },
+      {
+        "from_cents": 20000000,
+        "rate_bp": 800
+      }
+    ],
+    "discount_factors": [
+      {
+        "max_discount_bp": 500,
+        "factor_bp": 10000
+      },
+      {
+        "max_discount_bp": 1500,
+        "factor_bp": 8000
+      }
+    ],
+    "contract_cap_cents": 30000000,
+    "split": {
+      "owner_bp": 7000,
+      "assist_bp": 3000
+    }
+  }
+}

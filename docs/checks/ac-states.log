@@ -1,0 +1,30 @@
+# AC state log. Fields: AC | check item | expected | actual | evidence file
+# schema urn:comm-rules:comm-rule-item:1.0.0
+AC	check	expected	actual	evidence
+AC-3	valid/v01_minimal_single_tier.json	valid	valid	valid/v01_minimal_single_tier.json
+AC-3	valid/v02_multi_deal_types.json	valid	valid	valid/v02_multi_deal_types.json
+AC-3	valid/v03_boundary_lease_1_60.json	valid	valid	valid/v03_boundary_lease_1_60.json
+AC-3	valid/v04_zero_rate_tier.json	valid	valid	valid/v04_zero_rate_tier.json
+AC-3	valid/v05_max_rate_3000.json	valid	valid	valid/v05_max_rate_3000.json
+AC-3	valid/v06_no_discount_no_cap.json	valid	valid	valid/v06_no_discount_no_cap.json
+AC-3	valid/v07_all_space_types.json	valid	valid	valid/v07_all_space_types.json
+AC-3	valid/v08_max_tier_count.json	valid	valid	valid/v08_max_tier_count.json
+AC-3	valid/v09_ascii_name_30_chars.json	valid	valid	valid/v09_ascii_name_30_chars.json
+AC-3	valid/v10_item_code_max_len.json	valid	valid	valid/v10_item_code_max_len.json
+AC-3	invalid/i01_tiers_first_not_zero.json	invalid:tier_first_from_cents_zero@/calc/tiers/0/from_cents	invalid:tier_first_from_cents_zero@/calc/tiers/0/from_cents	invalid/i01_tiers_first_not_zero.json
+AC-3	invalid/i02_tiers_not_ascending.json	invalid:tier_from_cents_not_ascending@/calc/tiers/2/from_cents	invalid:tier_from_cents_not_ascending@/calc/tiers/2/from_cents	invalid/i02_tiers_not_ascending.json
+AC-3	invalid/i03_tiers_duplicate_start.json	invalid:tier_from_cents_not_ascending@/calc/tiers/2/from_cents	invalid:tier_from_cents_not_ascending@/calc/tiers/2/from_cents	invalid/i03_tiers_duplicate_start.json
+AC-3	invalid/i04_split_sum_short.json	invalid:split_sum_invalid@/calc/split	invalid:split_sum_invalid@/calc/split	invalid/i04_split_sum_short.json
+AC-3	invalid/i05_split_sum_over.json	invalid:split_sum_invalid@/calc/split	invalid:split_sum_invalid@/calc/split	invalid/i05_split_sum_over.json
+AC-3	invalid/i06_tier_rate_above_3000.json	invalid:range_invalid@/calc/tiers/0/rate_bp	invalid:range_invalid@/calc/tiers/0/rate_bp	invalid/i06_tier_rate_above_3000.json
+AC-3	invalid/i07_discount_not_ascending.json	invalid:discount_threshold_not_ascending@/calc/discount_factors/1/max_discount_bp	invalid:discount_threshold_not_ascending@/calc/discount_factors/1/max_discount_bp	invalid/i07_discount_not_ascending.json
+AC-3	invalid/i08_lease_range_inverted.json	invalid:lease_range_inverted@/conditions/lease_months_max	invalid:lease_range_inverted@/conditions/lease_months_max	invalid/i08_lease_range_inverted.json
+AC-3	invalid/i09_lease_below_range.json	invalid:range_invalid@/conditions/lease_months_min	invalid:range_invalid@/conditions/lease_months_min	invalid/i09_lease_below_range.json
+AC-3	invalid/i10_split_missing_assist.json	invalid:required_missing@/calc/split/assist_bp	invalid:required_missing@/calc/split/assist_bp	invalid/i10_split_missing_assist.json
+AC-3	aggregate	valid=10/10 rejected=10/10	valid=10/10 rejected=10/10	tests/test_samples.py
+AC-1	first tier from_cents != 0	invalid:tier_first_from_cents_zero@/calc/tiers/0/from_cents	invalid:tier_first_from_cents_zero@/calc/tiers/0/from_cents	invalid/i01_tiers_first_not_zero.json
+AC-1	tier starts repeated	invalid:tier_from_cents_not_ascending@/calc/tiers/2/from_cents	invalid:tier_from_cents_not_ascending@/calc/tiers/2/from_cents	invalid/i03_tiers_duplicate_start.json
+AC-1	tier starts decreasing	invalid:tier_from_cents_not_ascending@/calc/tiers/2/from_cents	invalid:tier_from_cents_not_ascending@/calc/tiers/2/from_cents	invalid/i02_tiers_not_ascending.json
+AC-2	invalid/i04_split_sum_short.json	invalid:split_sum_invalid@/calc/split	invalid:split_sum_invalid@/calc/split	invalid/i04_split_sum_short.json
+AC-2	invalid/i05_split_sum_over.json	invalid:split_sum_invalid@/calc/split	invalid:split_sum_invalid@/calc/split	invalid/i05_split_sum_over.json
+AC-2	invalid/i10_split_missing_assist.json	invalid:required_missing@/calc/split/assist_bp	invalid:required_missing@/calc/split/assist_bp	invalid/i10_split_missing_assist.json

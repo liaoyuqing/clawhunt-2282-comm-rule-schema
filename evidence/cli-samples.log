@@ -1,0 +1,132 @@
+# validate_sample.py over every sample (exit 0 = valid, 1 = rejected)
+# samples: 20
+### tests/samples/valid/v01_minimal_single_tier.json
+schema  urn:comm-rules:comm-rule-item:1.0.0
+file    tests/samples/valid/v01_minimal_single_tier.json
+valid   true
+no issues
+exit=0
+### tests/samples/valid/v02_multi_deal_types.json
+schema  urn:comm-rules:comm-rule-item:1.0.0
+file    tests/samples/valid/v02_multi_deal_types.json
+valid   true
+no issues
+exit=0
+### tests/samples/valid/v03_boundary_lease_1_60.json
+schema  urn:comm-rules:comm-rule-item:1.0.0
+file    tests/samples/valid/v03_boundary_lease_1_60.json
+valid   true
+no issues
+exit=0
+### tests/samples/valid/v04_zero_rate_tier.json
+schema  urn:comm-rules:comm-rule-item:1.0.0
+file    tests/samples/valid/v04_zero_rate_tier.json
+valid   true
+no issues
+exit=0
+### tests/samples/valid/v05_max_rate_3000.json
+schema  urn:comm-rules:comm-rule-item:1.0.0
+file    tests/samples/valid/v05_max_rate_3000.json
+valid   true
+no issues
+exit=0
+### tests/samples/valid/v06_no_discount_no_cap.json
+schema  urn:comm-rules:comm-rule-item:1.0.0
+file    tests/samples/valid/v06_no_discount_no_cap.json
+valid   true
+no issues
+exit=0
+### tests/samples/valid/v07_all_space_types.json
+schema  urn:comm-rules:comm-rule-item:1.0.0
+file    tests/samples/valid/v07_all_space_types.json
+valid   true
+no issues
+exit=0
+### tests/samples/valid/v08_max_tier_count.json
+schema  urn:comm-rules:comm-rule-item:1.0.0
+file    tests/samples/valid/v08_max_tier_count.json
+valid   true
+no issues
+exit=0
+### tests/samples/valid/v09_ascii_name_30_chars.json
+schema  urn:comm-rules:comm-rule-item:1.0.0
+file    tests/samples/valid/v09_ascii_name_30_chars.json
+valid   true
+no issues
+exit=0
+### tests/samples/valid/v10_item_code_max_len.json
+schema  urn:comm-rules:comm-rule-item:1.0.0
+file    tests/samples/valid/v10_item_code_max_len.json
+valid   true
+no issues
+exit=0
+### tests/samples/invalid/i01_tiers_first_not_zero.json
+schema  urn:comm-rules:comm-rule-item:1.0.0
+file    tests/samples/invalid/i01_tiers_first_not_zero.json
+valid   false
+error   rule   tier_first_from_cents_zero       /calc/tiers/0/from_cents
+        the first tier must start at from_cents=0 (got 100000); progressive tiers have to cover every cent from zero
+exit=1
+### tests/samples/invalid/i02_tiers_not_ascending.json
+schema  urn:comm-rules:comm-rule-item:1.0.0
+file    tests/samples/invalid/i02_tiers_not_ascending.json
+valid   false
+error   rule   tier_from_cents_not_ascending    /calc/tiers/2/from_cents
+        tier 2 starts at 5000000 but the previous tier starts at 9000000; from_cents must strictly increase
+exit=1
+### tests/samples/invalid/i03_tiers_duplicate_start.json
+schema  urn:comm-rules:comm-rule-item:1.0.0
+file    tests/samples/invalid/i03_tiers_duplicate_start.json
+valid   false
+error   rule   tier_from_cents_not_ascending    /calc/tiers/2/from_cents
+        tier 2 starts at 5000000 but the previous tier starts at 5000000; from_cents must strictly increase
+exit=1
+### tests/samples/invalid/i04_split_sum_short.json
+schema  urn:comm-rules:comm-rule-item:1.0.0
+file    tests/samples/invalid/i04_split_sum_short.json
+valid   false
+error   rule   split_sum_invalid                /calc/split
+        owner_bp + assist_bp must equal 10000 bp (got 9000)
+exit=1
+### tests/samples/invalid/i05_split_sum_over.json
+schema  urn:comm-rules:comm-rule-item:1.0.0
+file    tests/samples/invalid/i05_split_sum_over.json
+valid   false
+error   rule   split_sum_invalid                /calc/split
+        owner_bp + assist_bp must equal 10000 bp (got 11000)
+exit=1
+### tests/samples/invalid/i06_tier_rate_above_3000.json
+schema  urn:comm-rules:comm-rule-item:1.0.0
+file    tests/samples/invalid/i06_tier_rate_above_3000.json
+valid   false
+error   schema range_invalid                    /calc/tiers/0/rate_bp
+        3001 is greater than the maximum of 3000
+exit=1
+### tests/samples/invalid/i07_discount_not_ascending.json
+schema  urn:comm-rules:comm-rule-item:1.0.0
+file    tests/samples/invalid/i07_discount_not_ascending.json
+valid   false
+error   rule   discount_threshold_not_ascending /calc/discount_factors/1/max_discount_bp
+        entry 1 uses max_discount_bp=500 after 1500; max_discount_bp must strictly increase so the discount buckets never overlap
+exit=1
+### tests/samples/invalid/i08_lease_range_inverted.json
+schema  urn:comm-rules:comm-rule-item:1.0.0
+file    tests/samples/invalid/i08_lease_range_inverted.json
+valid   false
+error   rule   lease_range_inverted             /conditions/lease_months_max
+        lease_months_max (12) must be greater than or equal to lease_months_min (36)
+exit=1
+### tests/samples/invalid/i09_lease_below_range.json
+schema  urn:comm-rules:comm-rule-item:1.0.0
+file    tests/samples/invalid/i09_lease_below_range.json
+valid   false
+error   schema range_invalid                    /conditions/lease_months_min
+        0 is less than the minimum of 1
+exit=1
+### tests/samples/invalid/i10_split_missing_assist.json
+schema  urn:comm-rules:comm-rule-item:1.0.0
+file    tests/samples/invalid/i10_split_missing_assist.json
+valid   false
+error   schema required_missing                 /calc/split/assist_bp
+        'assist_bp' is a required property
+exit=1

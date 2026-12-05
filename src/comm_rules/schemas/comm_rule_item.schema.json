@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:comm-rules:comm-rule-item:1.0.0",
+  "title": "CommissionRuleItem",
+  "description": "One commission rule line of a rule version. Money is integer cents; rates are basis points.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "item_code",
+    "priority",
+    "name",
+    "conditions",
+    "calc"
+  ],
+  "properties": {
+    "item_code": {
+      "type": "string",
+      "description": "Rule line code, unique inside one version, e.g. R01.",
+      "pattern": "^[A-Z]{1,4}[0-9]{1,4}$",
+      "minLength": 2,
+      "maxLength": 8
+    },
+    "priority": {
+      "type": "integer",
+      "description": "Match priority, smaller matches first, unique inside one version.",
+      "minimum": 1,
+      "maximum": 9999
+    },
+    "name": {
+      "type": "string",
+      "description": "Display name, at most 30 characters.",
+      "minLength": 1,
+      "maxLength": 30
+    },
+    "conditions": {
+      "$ref": "#/$defs/conditions"
+    },
+    "calc": {
+      "$ref": "#/$defs/calc"
+    }
+  },
+  "$defs": {
+    "conditions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "deal_types",
+        "membership_levels",
+        "space_types",
+        "lease_months_min",
+        "lease_months_max",
+        "lead_sources"
+      ],
+      "properties": {
+        "deal_types": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "new",
+              "renewal",
+              "upgrade"
+            ]
+          }
+        },
+        "membership_levels": {
+          "type": "array",
+          "maxItems": 8,
+          "uniqueItems": true,
+          "description": "Membership level dictionary values; an empty array means no restriction.",
+          "items": {
+            "enum": [
+              "basic",
+              "standard",
+              "premium",
+              "flagship"
+            ]
+          }
+        },
+        "space_types": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "none",
+              "flex_desk",
+              "fixed_desk",
+              "private_office"
+            ]
+          }
+        },
+        "lease_months_min": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "lease_months_max": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "lead_sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "self",
+              "public_pool",
+              "referral",
+              "channel",
+              "event",
+              "academy"
+            ]
+          }
+        }
+      }
+    },
+    "calc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tiers",
+        "discount_factors",
+        "contract_cap_cents",
+        "split"
+      ],
+      "properties": {
+        "tiers": {
+          "type": "array",
+          "description": "Progressive tiers. First tier must start at 0 cents, from_cents strictly increasing.",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/tier"
+          }
+        },
+        "discount_factors": {
+          "type": "array",
+          "description": "Discount coefficients, max_discount_bp strictly increasing. Empty means 100%.",
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/discountFactor"
+          }
+        },
+        "contract_cap_cents": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Accumulated commission cap per contract, null means uncapped.",
+          "minimum": 1,
+          "maximum": 100000000000
+        },
+        "split": {
+          "$ref": "#/$defs/split"
+        }
+      }
+    },
+    "tier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from_cents",
+        "rate_bp"
+      ],
+      "properties": {
+        "from_cents": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000000000
+        },
+        "rate_bp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3000
+        }
+      }
+    },
+    "discountFactor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_discount_bp",
+        "factor_bp"
+      ],
+      "properties": {
+        "max_discount_bp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "factor_bp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      }
+    },
+    "split": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "owner_bp",
+        "assist_bp"
+      ],
+      "properties": {
+        "owner_bp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "assist_bp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      }
+    }
+  }
+}

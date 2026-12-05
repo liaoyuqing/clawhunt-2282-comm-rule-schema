@@ -1,0 +1,39 @@
+{
+  "item_code": "R05",
+  "priority": 5,
+  "name": "顶格费率",
+  "conditions": {
+    "deal_types": [
+      "new"
+    ],
+    "membership_levels": [],
+    "space_types": [
+      "private_office"
+    ],
+    "lease_months_min": 12,
+    "lease_months_max": 60,
+    "lead_sources": [
+      "self",
+      "referral"
+    ]
+  },
+  "calc": {
+    "tiers": [
+      {
+        "from_cents": 0,
+        "rate_bp": 3000
+      }
+    ],
+    "discount_factors": [
+      {
+        "max_discount_bp": 10000,
+        "factor_bp": 0
+      }
+    ],
+    "contract_cap_cents": 1,
+    "split": {
+      "owner_bp": 0,
+      "assist_bp": 10000
+    }
+  }
+}

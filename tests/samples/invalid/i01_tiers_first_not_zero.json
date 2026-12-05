@@ -1,0 +1,47 @@
+{
+  "item_code": "R01",
+  "priority": 10,
+  "name": "新签 · 独立办公室 12 个月以上",
+  "conditions": {
+    "deal_types": [
+      "new"
+    ],
+    "membership_levels": [],
+    "space_types": [
+      "private_office"
+    ],
+    "lease_months_min": 12,
+    "lease_months_max": 60,
+    "lead_sources": [
+      "self",
+      "referral"
+    ]
+  },
+  "calc": {
+    "tiers": [
+      {
+        "from_cents": 100000,
+        "rate_bp": 300
+      },
+      {
+        "from_cents": 5000000,
+        "rate_bp": 500
+      }
+    ],
+    "discount_factors": [
+      {
+        "max_discount_bp": 500,
+        "factor_bp": 10000
+      },
+      {
+        "max_discount_bp": 1500,
+        "factor_bp": 8000
+      }
+    ],
+    "contract_cap_cents": 30000000,
+    "split": {
+      "owner_bp": 7000,
+      "assist_bp": 3000
+    }
+  }
+}

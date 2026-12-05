@@ -1,0 +1,33 @@
+{
+  "item_code": "R01",
+  "priority": 1,
+  "name": "单档 3%",
+  "conditions": {
+    "deal_types": [
+      "new"
+    ],
+    "membership_levels": [],
+    "space_types": [
+      "none"
+    ],
+    "lease_months_min": 1,
+    "lease_months_max": 1,
+    "lead_sources": [
+      "self"
+    ]
+  },
+  "calc": {
+    "tiers": [
+      {
+        "from_cents": 0,
+        "rate_bp": 300
+      }
+    ],
+    "discount_factors": [],
+    "contract_cap_cents": null,
+    "split": {
+      "owner_bp": 10000,
+      "assist_bp": 0
+    }
+  }
+}

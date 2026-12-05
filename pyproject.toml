@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "comm-rules"
+version = "1.0.0"
+description = "Commission rule line model, JSON Schema (draft 2020-12) validation and write-path checks"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110",
+    "SQLAlchemy>=2.0",
+    "alembic>=1.13",
+    "jsonschema>=4.20",
+    "psycopg[binary]>=3.1",
+    "pydantic>=2.5",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "httpx>=0.27"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+    "pg: integration test that needs a live PostgreSQL 16 instance via COMM_RULES_PG_URL",
+]

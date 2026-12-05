@@ -1,0 +1,38 @@
+{
+  "item_code": "R04",
+  "priority": 4,
+  "name": "零费率首档",
+  "conditions": {
+    "deal_types": [
+      "new"
+    ],
+    "membership_levels": [],
+    "space_types": [
+      "private_office"
+    ],
+    "lease_months_min": 12,
+    "lease_months_max": 60,
+    "lead_sources": [
+      "self",
+      "referral"
+    ]
+  },
+  "calc": {
+    "tiers": [
+      {
+        "from_cents": 0,
+        "rate_bp": 0
+      },
+      {
+        "from_cents": 100000,
+        "rate_bp": 3000
+      }
+    ],
+    "discount_factors": [],
+    "contract_cap_cents": null,
+    "split": {
+      "owner_bp": 5000,
+      "assist_bp": 5000
+    }
+  }
+}

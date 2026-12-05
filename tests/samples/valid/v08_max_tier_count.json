@@ -1,0 +1,159 @@
+{
+  "item_code": "R08",
+  "priority": 8,
+  "name": "十二档累进",
+  "conditions": {
+    "deal_types": [
+      "new"
+    ],
+    "membership_levels": [],
+    "space_types": [
+      "private_office"
+    ],
+    "lease_months_min": 12,
+    "lease_months_max": 60,
+    "lead_sources": [
+      "self",
+      "referral"
+    ]
+  },
+  "calc": {
+    "tiers": [
+      {
+        "from_cents": 0,
+        "rate_bp": 100
+      },
+      {
+        "from_cents": 1000000,
+        "rate_bp": 150
+      },
+      {
+        "from_cents": 2000000,
+        "rate_bp": 200
+      },
+      {
+        "from_cents": 3000000,
+        "rate_bp": 250
+      },
+      {
+        "from_cents": 4000000,
+        "rate_bp": 300
+      },
+      {
+        "from_cents": 5000000,
+        "rate_bp": 350
+      },
+      {
+        "from_cents": 6000000,
+        "rate_bp": 400
+      },
+      {
+        "from_cents": 7000000,
+        "rate_bp": 450
+      },
+      {
+        "from_cents": 8000000,
+        "rate_bp": 500
+      },
+      {
+        "from_cents": 9000000,
+        "rate_bp": 550
+      },
+      {
+        "from_cents": 10000000,
+        "rate_bp": 600
+      },
+      {
+        "from_cents": 11000000,
+        "rate_bp": 650
+      }
+    ],
+    "discount_factors": [
+      {
+        "max_discount_bp": 500,
+        "factor_bp": 10000
+      },
+      {
+        "max_discount_bp": 1000,
+        "factor_bp": 9500
+      },
+      {
+        "max_discount_bp": 1500,
+        "factor_bp": 9000
+      },
+      {
+        "max_discount_bp": 2000,
+        "factor_bp": 8500
+      },
+      {
+        "max_discount_bp": 2500,
+        "factor_bp": 8000
+      },
+      {
+        "max_discount_bp": 3000,
+        "factor_bp": 7500
+      },
+      {
+        "max_discount_bp": 3500,
+        "factor_bp": 7000
+      },
+      {
+        "max_discount_bp": 4000,
+        "factor_bp": 6500
+      },
+      {
+        "max_discount_bp": 4500,
+        "factor_bp": 6000
+      },
+      {
+        "max_discount_bp": 5000,
+        "factor_bp": 5500
+      },
+      {
+        "max_discount_bp": 5500,
+        "factor_bp": 5000
+      },
+      {
+        "max_discount_bp": 6000,
+        "factor_bp": 4500
+      },
+      {
+        "max_discount_bp": 6500,
+        "factor_bp": 4000
+      },
+      {
+        "max_discount_bp": 7000,
+        "factor_bp": 3500
+      },
+      {
+        "max_discount_bp": 7500,
+        "factor_bp": 3000
+      },
+      {
+        "max_discount_bp": 8000,
+        "factor_bp": 2500
+      },
+      {
+        "max_discount_bp": 8500,
+        "factor_bp": 2000
+      },
+      {
+        "max_discount_bp": 9000,
+        "factor_bp": 1500
+      },
+      {
+        "max_discount_bp": 9500,
+        "factor_bp": 1000
+      },
+      {
+        "max_discount_bp": 10000,
+        "factor_bp": 500
+      }
+    ],
+    "contract_cap_cents": 100000000000,
+    "split": {
+      "owner_bp": 8000,
+      "assist_bp": 2000
+    }
+  }
+}

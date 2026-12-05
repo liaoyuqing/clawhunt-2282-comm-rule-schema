@@ -1,0 +1,127 @@
+{
+  "$comment": "Expected outcome for every sample. The param test asserts each case against exactly these codes/paths, so a behaviour change cannot slip through silently.",
+  "valid": [
+    {
+      "file": "valid/v01_minimal_single_tier.json",
+      "valid": true,
+      "codes": [],
+      "paths": []
+    },
+    {
+      "file": "valid/v02_multi_deal_types.json",
+      "valid": true,
+      "codes": [],
+      "paths": []
+    },
+    {
+      "file": "valid/v03_boundary_lease_1_60.json",
+      "valid": true,
+      "codes": [],
+      "paths": []
+    },
+    {
+      "file": "valid/v04_zero_rate_tier.json",
+      "valid": true,
+      "codes": [],
+      "paths": []
+    },
+    {
+      "file": "valid/v05_max_rate_3000.json",
+      "valid": true,
+      "codes": [],
+      "paths": []
+    },
+    {
+      "file": "valid/v06_no_discount_no_cap.json",
+      "valid": true,
+      "codes": [],
+      "paths": []
+    },
+    {
+      "file": "valid/v07_all_space_types.json",
+      "valid": true,
+      "codes": [],
+      "paths": []
+    },
+    {
+      "file": "valid/v08_max_tier_count.json",
+      "valid": true,
+      "codes": [],
+      "paths": []
+    },
+    {
+      "file": "valid/v09_ascii_name_30_chars.json",
+      "valid": true,
+      "codes": [],
+      "paths": []
+    },
+    {
+      "file": "valid/v10_item_code_max_len.json",
+      "valid": true,
+      "codes": [],
+      "paths": []
+    }
+  ],
+  "invalid": [
+    {
+      "file": "invalid/i01_tiers_first_not_zero.json",
+      "code": "tier_first_from_cents_zero",
+      "path": "/calc/tiers/0/from_cents",
+      "rule": "tiers[0].from_cents must be 0"
+    },
+    {
+      "file": "invalid/i02_tiers_not_ascending.json",
+      "code": "tier_from_cents_not_ascending",
+      "path": "/calc/tiers/2/from_cents",
+      "rule": "tiers[].from_cents strictly increasing"
+    },
+    {
+      "file": "invalid/i03_tiers_duplicate_start.json",
+      "code": "tier_from_cents_not_ascending",
+      "path": "/calc/tiers/2/from_cents",
+      "rule": "duplicate from_cents is not strictly increasing"
+    },
+    {
+      "file": "invalid/i04_split_sum_short.json",
+      "code": "split_sum_invalid",
+      "path": "/calc/split",
+      "rule": "owner_bp + assist_bp = 10000"
+    },
+    {
+      "file": "invalid/i05_split_sum_over.json",
+      "code": "split_sum_invalid",
+      "path": "/calc/split",
+      "rule": "owner_bp + assist_bp = 10000"
+    },
+    {
+      "file": "invalid/i06_tier_rate_above_3000.json",
+      "code": "range_invalid",
+      "path": "/calc/tiers/0/rate_bp",
+      "rule": "0 <= rate_bp <= 3000"
+    },
+    {
+      "file": "invalid/i07_discount_not_ascending.json",
+      "code": "discount_threshold_not_ascending",
+      "path": "/calc/discount_factors/1/max_discount_bp",
+      "rule": "max_discount_bp strictly increasing"
+    },
+    {
+      "file": "invalid/i08_lease_range_inverted.json",
+      "code": "lease_range_inverted",
+      "path": "/conditions/lease_months_max",
+      "rule": "lease_months_min <= lease_months_max"
+    },
+    {
+      "file": "invalid/i09_lease_below_range.json",
+      "code": "range_invalid",
+      "path": "/conditions/lease_months_min",
+      "rule": "1 <= lease_months <= 60"
+    },
+    {
+      "file": "invalid/i10_split_missing_assist.json",
+      "code": "required_missing",
+      "path": "/calc/split/assist_bp",
+      "rule": "split.assist_bp required"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "item_code": "ABCD9999",
+  "priority": 9999,
+  "name": "编码与优先级上限",
+  "conditions": {
+    "deal_types": [
+      "upgrade"
+    ],
+    "membership_levels": [
+      "flagship"
+    ],
+    "space_types": [
+      "fixed_desk"
+    ],
+    "lease_months_min": 60,
+    "lease_months_max": 60,
+    "lead_sources": [
+      "academy"
+    ]
+  },
+  "calc": {
+    "tiers": [
+      {
+        "from_cents": 0,
+        "rate_bp": 300
+      },
+      {
+        "from_cents": 5000000,
+        "rate_bp": 500
+      },
+      {
+        "from_cents": 20000000,
+        "rate_bp": 800
+      }
+    ],
+    "discount_factors": [
+      {
+        "max_discount_bp": 500,
+        "factor_bp": 10000
+      },
+      {
+        "max_discount_bp": 1500,
+        "factor_bp": 8000
+      }
+    ],
+    "contract_cap_cents": 30000000,
+    "split": {
+      "owner_bp": 7000,
+      "assist_bp": 3000
+    }
+  }
+}
